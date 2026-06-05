@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+{% block title %}Room Status | Hostel Mitra{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto space-y-8">
+
+    <!-- Page Header -->
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
+            Room Status Overview
+        </h1>
+        <p class="text-slate-500 font-medium mt-1">
+            Live occupancy and availability of hostel rooms
+        </p>
+    </div>
+
+    <!-- Status Table Card -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <table class="w-full">
+            <thead class="bg-slate-50 border-b">
+                <tr>
+                    <th class="px-6 py-5 text-xs font-bold uppercase tracking-widest text-slate-400">
+                        Room
+                    </th>
+                    <th class="px-6 py-5 text-xs font-bold uppercase tracking-widest text-slate-400">
+                        Capacity
+                    </th>
+                    <th class="px-6 py-5 text-xs font-bold uppercase tracking-widest text-slate-400">
+                        Occupied
+                    </th>
+                    <th class="px-6 py-5 text-xs font-bold uppercase tracking-widest text-slate-400">
+                        Availability
+                    </th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-slate-100">
+
+                {% for room in rooms %}
+                {% set available = room.capacity - room.occupied %}
+                <tr class="hover:bg-slate-50 transition">
+
+                    <!-- Room Number -->
+                    <td class="px-6 py-5 font-bold text-slate-900">
+                        {{ room.room_number }}
+                    </td>
+
+                    <!-- Capacity -->
+                    <td class="px-6 py-5">
+                        <span class="inline-flex items-center gap-2
+                                     bg-slate-100 text-slate-700
+                                     px-4 py-1.5 rounded-full
+                                     text-sm font-bold">
+                            <i class="fas fa-users"></i>
+                            {{ room.capacity }}
+                        </span>
+                    </td>
+
+                    <!-- Occupied -->
+                    <td class="px-6 py-5">
+                        <span class="inline-flex items-center gap-2
+                                     bg-indigo-50 text-indigo-700
+                                     px-4 py-1.5 rounded-full
+                                     text-sm font-bold">
+                            <i class="fas fa-user-check"></i>
+                            {{ room.occupied }}
+                        </span>
+                    </td>
+
+                    <!-- Availability -->
+                    <td class="px-6 py-5">
+                        {% if available > 0 %}
+                        <span class="inline-flex items-center gap-2
+                                     bg-emerald-50 text-emerald-700
+                                     px-4 py-1.5 rounded-full
+                                     text-sm font-bold">
+                            <i class="fas fa-check-circle"></i>
+                            {{ available }} Available
+                        </span>
+                        {% else %}
+                        <span class="inline-flex items-center gap-2
+                                     bg-rose-50 text-rose-700
+                                     px-4 py-1.5 rounded-full
+                                     text-sm font-bold">
+                            <i class="fas fa-times-circle"></i>
+                            Full
+                        </span>
+                        {% endif %}
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        {% if rooms|length == 0 %}
+        <div class="text-center py-16">
+            <p class="text-slate-400 font-medium">
+                No room data available.
+            </p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

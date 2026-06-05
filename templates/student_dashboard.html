@@ -1,0 +1,320 @@
+{% extends 'base.html' %}
+
+{% block body %}
+
+<div class="container-fluid py-4 student-wow"
+     style="background: linear-gradient(135deg, #eef2ff, #f8fafc); min-height:100vh;">
+
+  <!-- HEADER -->
+  <div class="mb-4 d-flex justify-content-between align-items-center">
+
+    <div>
+      <h2 class="fw-bold mb-1" style="font-size: 28px;">
+        Welcome back, {{ student.name }} 👋
+      </h2>
+      <p class="text-muted">Here’s your hostel overview</p>
+    </div>
+
+    <a href="/logout"
+       class="btn rounded-pill px-4"
+       style="
+         background: linear-gradient(135deg,#ef4444,#dc2626);
+         color:white;
+         box-shadow: 0 8px 20px rgba(220,38,38,0.3);
+       "
+       onclick="return confirm('Are you sure you want to logout?');">
+      <i class="fa-solid fa-right-from-bracket me-2"></i>Logout
+    </a>
+
+  </div>
+
+  <div class="row g-4">
+
+    <!-- LEFT COLUMN -->
+    <div class="col-lg-4">
+
+      <!-- PROFILE CARD -->
+      <div class="mb-4 p-4 text-center"
+           style="
+             background: rgba(255,255,255,0.7);
+             backdrop-filter: blur(12px);
+             border-radius: 20px;
+             box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+             transition: 0.3s;
+            "
+            onmouseover="this.style.transform='translateY(-5px)'"
+            onmouseout="this.style.transform='translateY(0)'">
+
+         <!-- Avatar -->
+         <div style="
+              width:70px;
+              height:70px;
+              border-radius:50%;
+              background: linear-gradient(135deg,#6366f1,#4f46e5);
+              color:white;
+              display:flex;
+              align-items:center;
+              justify-content:center;
+              font-size:28px;
+              font-weight:bold;
+              margin:auto;
+              box-shadow:0 8px 20px rgba(99,102,241,0.3);
+          ">
+            {{ student.name[0]|upper }}
+          </div>
+
+          <!-- Name -->
+          <h4 class="fw-bold mt-3 mb-1">{{ student.name }}</h4>
+
+          <!-- Register -->
+          <span style="
+                font-size:12px;
+                background:#eef2ff;
+                color:#4f46e5;
+                padding:4px 10px;
+                border-radius:10px;
+                display:inline-block;
+          ">
+            {{ student.register_number }}
+          </span>
+
+          <!-- Details -->
+          <div class="mt-3 text-start small">
+            <p><strong>Department:</strong> {{ student.department }}</p>
+            <p class="mb-0"><strong>Year:</strong> {{ student.year }}</p>
+          </div>
+
+        </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="p-4"
+           style="
+             background: rgba(255,255,255,0.7);
+             backdrop-filter: blur(12px);
+             border-radius: 20px;
+             box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+           ">
+
+        <h5 class="fw-bold mb-3">Quick Actions</h5>
+
+        <div class="d-grid gap-2">
+
+          <a href="/view_notices" class="quick-link">
+            📢 Notices
+          </a>
+
+          <a href="/student_mess" class="quick-link">
+            🍽️ Mess Menu
+          </a>
+
+          <a href="/view_complaints" class="quick-link">
+            📋 My Complaints
+          </a>
+
+          <a href="/add_complaint" class="quick-link">
+            🛠️ Raise Complaint
+          </a>
+
+          <a href="/my_leaves" class="quick-link">
+            🗂️ My Leaves
+          </a>
+
+          <a href="/apply_leave" class="quick-link">
+            🧳 Apply Leave
+          </a>
+
+          <a href="/my_fees" class="quick-link primary">
+            💳 Pay Monthly Fees
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-lg-8">
+
+      <!-- STATS -->
+      <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+          <div class="p-4 rounded-4 text-white"
+               style="
+                 background: linear-gradient(135deg,#6366f1,#4f46e5);
+                 box-shadow:0 10px 25px rgba(99,102,241,0.3);
+                 transition:0.3s;
+                "
+                onmouseover="this.style.transform='translateY(-5px)'"
+                onmouseout="this.style.transform='translateY(0)'">
+
+             <small>Total Fees</small>
+             <h3 class="fw-bold">₹{{ total_fees }}</h3>
+
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="p-4 rounded-4 text-white"
+                 style="
+                   background: linear-gradient(135deg,#22c55e,#16a34a);
+                   box-shadow:0 10px 25px rgba(34,197,94,0.3);
+                   transition:0.3s;
+                  "
+                  onmouseover="this.style.transform='translateY(-5px)'"
+                  onmouseout="this.style.transform='translateY(0)'">
+
+               <small>Paid</small>
+               <h3 class="fw-bold">₹{{ paid_fees }}</h3>
+
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="p-4 rounded-4 text-white"
+                   style="
+                     background: linear-gradient(135deg,#ef4444,#dc2626);
+                     box-shadow:0 10px 25px rgba(239,68,68,0.3);
+                     transition:0.3s;
+                    "
+                    onmouseover="this.style.transform='translateY(-5px)'"
+                    onmouseout="this.style.transform='translateY(0)'">
+
+                 <small>Pending</small>
+                 <h3 class="fw-bold">₹{{ pending_fees }}</h3>
+
+                </div>
+              </div>
+
+            </div>
+
+      <!-- ROOM -->
+      <div class="mb-4 p-3 d-flex align-items-center gap-3"
+           style="
+             background: rgba(255,255,255,0.7);
+             backdrop-filter: blur(12px);
+             border-radius: 18px;
+             box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+             transition: 0.3s;
+           "
+           onmouseover="this.style.transform='translateY(-4px)'"
+           onmouseout="this.style.transform='translateY(0)'">
+
+        {% if room and room.image %}
+          <img
+            src="{{ url_for('static', filename='images/rooms/' ~ room.image) }}"
+            alt="Room Image"
+            style="
+              width:110px;
+              height:80px;
+              object-fit:cover;
+              border-radius:12px;
+            ">
+        {% else %}
+          <div style="
+            width:110px;
+            height:80px;
+            border-radius:12px;
+            background:#eef2ff;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+          ">
+            <i class="fa-solid fa-bed fa-lg text-primary opacity-50"></i>
+          </div>
+        {% endif %}
+
+        <div>
+          <h6 class="fw-bold mb-1">Room Allocation</h6>
+
+          {% if room %}
+            <span class="text-muted small">
+              Room No: <strong>{{ room.room_number }}</strong><br>
+              Capacity: {{ room.capacity }} beds
+            </span>
+          {% else %}
+            <span class="text-danger small">Not yet allocated</span>
+          {% endif %}
+        </div>
+
+      </div>
+
+
+      <!-- FEE HISTORY -->
+      <div class="p-4"
+           style="
+             background: rgba(255,255,255,0.7);
+             backdrop-filter: blur(12px);
+             border-radius: 20px;
+             box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+           ">
+        <div class="card-header bg-white fw-bold">Recent Fee History</div>
+        <div class="table-responsive">
+          <table class="table align-middle mb-0 wow-table">
+            <thead style="background:#f1f5f9;">
+              <tr>
+                <th>Period</th>
+                <th class="text-center">Amount</th>
+                <th class="text-center">Status</th>
+                <th class="text-end">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for fee in fees %}
+              <tr>
+                <td>{{ fee.month }} {{ fee.year }}</td>
+                <td class="text-center fw-bold">₹{{ fee.amount }}</td>
+                <td class="text-center">
+                  {% if fee.status == 'Paid' %}
+                    <span class="status-pill paid">Paid</span>
+                  {% else %}
+                    <span class="status-pill pending">Pending</span>
+                  {% endif %}
+                </td>
+                <td class="text-end">
+                  {% if fee.status == 'Paid' %}
+                    <a href="/fee_receipt/{{ fee.id }}" class="btn btn-sm btn-outline-primary">
+                      <i class="fa-solid fa-download"></i>
+                    </a>
+                  {% else %}
+                    —
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<style>
+.quick-link {
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #333;
+  font-weight: 500;
+  transition: all 0.25s ease;
+}
+
+.quick-link:hover {
+  background: #eef2ff;
+  transform: translateX(6px);
+  color: #4f46e5;
+}
+
+.quick-link.primary {
+  background: linear-gradient(135deg,#6366f1,#4f46e5);
+  color: white;
+}
+
+.quick-link.primary:hover {
+  transform: translateX(6px) scale(1.02);
+}
+</style>
+{% endblock %}

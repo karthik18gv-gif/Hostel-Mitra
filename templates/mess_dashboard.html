@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+{% block title %}Mess Dashboard | Hostel Mitra{% endblock %}
+
+{% block content %}
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="space-y-3">
+      {% for category, message in messages %}
+        <div class="px-6 py-4 rounded-xl text-sm font-bold
+          {% if category == 'success' %}
+            bg-emerald-100 text-emerald-700
+          {% elif category == 'danger' %}
+            bg-rose-100 text-rose-700
+          {% else %}
+            bg-slate-100 text-slate-700
+          {% endif %}
+        ">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+<div class="max-w-7xl mx-auto space-y-8">
+
+    <div class="flex justify-between items-end">
+        <div>
+            <h1 class="text-3xl font-extrabold text-slate-900">
+                Mess Management
+            </h1>
+            <p class="text-slate-500">
+                Manage weekly food schedule
+            </p>
+        </div>
+
+        <a href="/add_mess"
+           class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-2xl font-bold shadow-lg">
+            + Add Day Menu
+        </a>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b border-slate-200">
+                <tr>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Sl.No</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Day</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Breakfast</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Lunch</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Dinner</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Special</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-right">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-slate-100">
+                {% for menu in menus %}
+                <tr class="hover:bg-slate-50">
+                    <td class="px-6 py-4">{{ loop.index }}</td>
+                    <td class="px-6 py-4 font-bold">{{ menu.day }}</td>
+                    <td class="px-6 py-4">{{ menu.breakfast }}</td>
+                    <td class="px-6 py-4">{{ menu.lunch }}</td>
+                    <td class="px-6 py-4">{{ menu.dinner }}</td>
+                    <td class="px-6 py-4">
+                        {% if menu.is_special %}
+                            <span class="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-bold">
+                                Special
+                            </span>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+                    <td class="px-6 py-4 text-right">
+
+                        <!-- Edit Button -->
+                        <a href="/edit_mess/{{ menu.id }}"
+                            class="w-9 h-9 inline-flex items-center justify-center
+                                   rounded-xl border border-slate-200
+                                   text-indigo-600 hover:bg-indigo-600 hover:text-white
+                                   transition-all mr-2"
+                            title="Edit">
+                            <i class="fas fa-pen"></i>
+                        </a>
+
+                        <!-- Delete Button -->
+                        <a href="/delete_mess/{{ menu.id }}"
+                            onclick="return confirm('Delete this menu?');"
+                            class="w-9 h-9 inline-flex items-center justify-center
+                                   rounded-xl border border-slate-200
+                                   text-rose-500 hover:bg-rose-600 hover:text-white
+                                   transition-all"
+                            title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </a>
+
+                    </td>
+
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% if menus|length == 0 %}
+        <div class="text-center py-16 text-slate-400">
+            No mess menu added yet.
+        </div>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

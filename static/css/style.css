@@ -1,0 +1,523 @@
+/* =========================================
+   HOSTEL MITRA PRO - ULTIMATE THEME
+   Style: Modern SaaS / Glassmorphism
+========================================= 
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* The "Wow" Palette */
+    --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.3);
+    
+    /* Premium Neutrals */
+    --slate-50: #f8fafc;
+    --slate-100: #f1f5f9;
+    --slate-200: #e2e8f0;
+    --slate-800: #1e293b;
+    --slate-900: #0f172a;
+    
+    /* Semantic Colors */
+    --success: #10b981;
+    --danger: #ef4444;
+    --indigo-600: #4f46e5;
+    
+    /* Shadows - The "Depth" Secret */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* --- Base Logic --- */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--slate-50);
+    color: var(--slate-800);
+    letter-spacing: -0.02em; /* Modern tight kerning */
+}
+
+/* --- Animated Professional Background --- */
+#bgCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: -1;
+    opacity: 0.4;
+    filter: blur(80px); /* Creates a soft ambient glow */
+}
+
+/* --- The "Wow" Card --- */
+.pro-card {
+    background: var(--white);
+    border: 1px solid var(--slate-200);
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background: white;
+}
+
+.pro-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--indigo-600);
+}
+
+/* --- Premium Buttons --- */
+.btn-wow {
+    background: var(--brand-gradient);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+}
+
+.btn-wow:hover {
+    filter: brightness(1.1);
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(79, 70, 229, 0.6);
+}
+
+/* --- Data Table Overhaul --- */
+.table-container {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--slate-200);
+}
+
+.table-modern thead {
+    background: var(--slate-50);
+}
+
+.table-modern th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: var(--slate-900);
+    padding: 1.25rem 1.5rem;
+}
+
+.table-modern td {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--slate-100);
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+/* --- Status Badges (Pills) --- */
+.pill {
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.pill-paid { background: #d1fae5; color: #065f46; }
+.pill-pending { background: #ffedd5; color: #9a3412; }
+
+/* --- Input Perfection --- */
+.pro-input {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--slate-200);
+    background: var(--slate-50);
+    transition: all 0.2s ease;
+}
+
+.pro-input:focus {
+    outline: none;
+    background: white;
+    border-color: var(--indigo-600);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade {
+    animation: fadeIn 0.5s ease forward;
+}
+
+/* ===============================
+   STUDENT DASHBOARD – WOW LAYER
+   =============================== */
+
+.wow-student {
+    animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Bar */
+.wow-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.wow-actions a {
+    transition: all 0.25s ease;
+}
+
+.wow-actions a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+.highlight-pay {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color: white !important;
+}
+
+/* Profile */
+.wow-profile {
+    position: relative;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatar-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.reg-badge {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 3px 10px;
+    background: #eef2ff;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* Summary Stats */
+.wow-summary .wow-stat {
+    transition: all 0.3s ease;
+}
+
+.wow-summary .wow-stat:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+}
+
+.wow-stat.room { background: #f0f9ff; }
+.wow-stat.fees { background: #ecfdf5; }
+.wow-stat.pending { background: #fff7ed; }
+
+.status.ok { color: green; font-weight: bold; }
+.status.warn { color: #d97706; font-weight: bold; }
+
+/* Cards */
+.wow-card {
+    transition: transform 0.25s ease;
+}
+
+.wow-card:hover {
+    transform: translateY(-4px);
+}
+
+/* Fee Grid */
+.wow-fee-grid div {
+    background: #fafafa;
+    padding: 14px;
+    border-radius: 12px;
+}
+
+/* Table */
+.wow-table tr:hover {
+    background: #f9fafb;
+}
+
+.pill {
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.download-link {
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* ===============================
+   STUDENT DASHBOARD – WOW UI
+   =============================== */
+
+.student-wow {
+  animation: fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards */
+.wow-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  transition: all 0.3s ease;
+}
+.wow-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Avatar */
+.avatar-wow {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5b7cfa, #6f42c1);
+  color: white;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  font-weight: bold;
+}
+
+.reg-wow {
+  background: #eef2ff;
+  color: #4f46e5;
+  border-radius: 20px;
+  margin-top: 6px;
+}
+
+/* Quick actions */
+.action-wow {
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #333;
+  background: #f8f9fa;
+  transition: 0.25s;
+}
+.action-wow:hover {
+  background: #eef2ff;
+  transform: translateX(4px);
+}
+.action-wow.primary {
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: white;
+}
+
+/* Stats */
+.stat-card {
+  padding: 18px;
+  border-radius: 16px;
+  color: white;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.08);
+}
+.stat-card span {
+  opacity: 0.9;
+}
+.stat-card h3 {
+  margin: 0;
+  font-weight: bold;
+}
+.stat-card.blue { background: linear-gradient(135deg,#2563eb,#3b82f6); }
+.stat-card.green { background: linear-gradient(135deg,#16a34a,#22c55e); }
+.stat-card.red { background: linear-gradient(135deg,#dc2626,#ef4444); }
+
+/* Table */
+.wow-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* Status pills */
+.status-pill {
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-pill.paid {
+  background: #dcfce7;
+  color: #166534;
+}
+.status-pill.pending {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ===== FINAL STUDENT WOW REFINEMENTS ===== */
+
+/* Dashboard spacing */
+.student-wow {
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* Card refinement */
+.wow-card {
+  background: #ffffff;
+}
+
+/* Profile polish */
+.profile-wow p {
+  margin-bottom: 6px;
+  color: #475569;
+}
+
+/* Stats numbers pop */
+.stat-card h3 {
+  letter-spacing: 0.5px;
+}
+
+/* Quick actions feel clickable */
+.action-wow {
+  font-weight: 500;
+}
+.action-wow i {
+  width: 20px;
+}
+
+/* Table header polish */
+.wow-table thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748b;
+}
+
+/* Smooth hover everywhere */
+.wow-card,
+.action-wow,
+.stat-card {
+  will-change: transform;
+}
+
+/* ==========================================
+   FINAL STUDENT UI CONSISTENCY & POLISH
+   ========================================== */
+
+/* ---- Page entry animation ---- */
+.student-wow {
+  animation: pageFadeUp 0.45s ease-out;
+}
+
+@keyframes pageFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Card consistency ---- */
+.wow-card {
+  border-radius: 18px;
+  background: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wow-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/* ---- Status pills consistency ---- */
+.status-pill {
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.status-pill.paid {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-pill.pending {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ---- Tables ---- */
+.wow-table thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.wow-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.wow-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ---- Empty states (global) ---- */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #64748b;
+}
+
+.empty-state i {
+  font-size: 40px;
+  opacity: 0.35;
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ---- Forms ---- */
+.form-control,
+.form-select {
+  border-radius: 12px;
+  padding: 10px 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(79,70,229,0.15);
+  border-color: #6366f1;
+}

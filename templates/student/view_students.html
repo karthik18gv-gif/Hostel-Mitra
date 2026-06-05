@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% include 'admin_navbar.html' %}
+
+{% block content %}
+
+<div class="container">
+
+  <!-- Page Header -->
+  <div class="section">
+    <h2>👨‍🎓 Students</h2>
+    <p class="small-text">Manage student records and allocations</p>
+  </div>
+
+  <!-- Add Student Button -->
+  <div class="section">
+    <a href="/add-student" class="btn-primary">➕ Add Student</a>
+  </div>
+
+  <!-- Students Table -->
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Register No</th>
+          <th>Department</th>
+          <th>Year</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% if students %}
+          {% for student in students %}
+          <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.register_number }}</td>
+            <td>{{ student.department }}</td>
+            <td>{{ student.year }}</td>
+            <td>{{ student.phone }}</td>
+            <td>{{ student.email }}</td>
+
+            <td>
+            <div class="action-group">
+
+                <!-- Edit -->
+                <a href="{{ url_for('edit_student', student_id=student.id) }}"
+                    class="action-icon primary"
+                    title="Edit Student">
+                   ✏️
+                </a>
+
+                <!-- Delete -->
+                <a href="{{ url_for('delete_student', student_id=student.id) }}"
+                    class="action-icon danger"
+                    title="Delete Student"
+                    onclick="return confirm('Are you sure you want to delete this student?');">
+                   🗑
+                </a>
+
+                <!-- Allocate Room -->
+                <a href="/allocate_room/{{ student.id }}"
+                    class="action-icon"
+                    title="Allocate Room">
+                  🏠
+                </a>
+
+                <!-- Add Fee -->
+                <a href="/add_fee/{{ student.id }}"
+                    class="action-icon"
+                    title="Add Fee">
+                  💰
+                </a>
+
+                <!-- Fee History -->
+                <a href="/fee_history/{{ student.id }}"
+                    class="action-icon"
+                    title="Fee History">
+                  📄
+                </a>
+
+            </div>
+            </td>
+
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="8" style="text-align:center; padding:20px;">
+              No students added yet.
+            </td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+{% endblock %}

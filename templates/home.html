@@ -1,0 +1,119 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="space-y-10">
+
+    <div class="relative overflow-hidden rounded-[2rem] bg-indigo-600 p-10 shadow-2xl shadow-indigo-200">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-10 -mb-10 w-40 h-40 bg-indigo-400/20 rounded-full blur-2xl"></div>
+
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+                <h1 class="text-4xl font-800 text-white tracking-tight mb-3">Admin Dashboard</h1>
+                <p class="text-indigo-100 text-lg font-medium opacity-90 leading-relaxed">
+                    Welcome back to <span class="text-white font-bold">Hostel Mitra</span>. 
+                    Your central hub for seamless hostel operations and student management.
+                </p>
+            </div>
+            <div class="hidden lg:block">
+                <i class="fa-solid fa-rocket text-7xl text-white/20 animate-bounce"></i>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-800 text-slate-800">Quick Actions</h2>
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Hostel Modules</span>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <a href="/students" class="pro-card group p-6 hover:border-indigo-500">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4 group-hover:bg-indigo-600 group-hover:text-white transition-all duration-300">
+                    <i class="fas fa-user-graduate text-xl"></i>
+                </div>
+                <h3 class="text-lg font-700 text-slate-900 mb-1">Students</h3>
+                <p class="text-sm text-slate-500 font-medium mb-4">Add, edit, and remove student records.</p>
+                <span class="text-xs font-800 text-indigo-600 uppercase tracking-wider">Manage Directory →</span>
+            </a>
+
+            <a href="/view_rooms" class="pro-card group p-6 hover:border-emerald-500">
+                <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300">
+                    <i class="fas fa-door-open text-xl"></i>
+                </div>
+                <h3 class="text-lg font-700 text-slate-900 mb-1">Rooms</h3>
+                <p class="text-sm text-slate-500 font-medium mb-4">Allocate rooms and monitor occupancy.</p>
+                <span class="text-xs font-800 text-emerald-600 uppercase tracking-wider">Allocate Now →</span>
+            </a>
+
+            <a href="/view_payments" class="pro-card group p-6 hover:border-amber-500">
+                <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4 group-hover:bg-amber-600 group-hover:text-white transition-all duration-300">
+                    <i class="fas fa-indian-rupee-sign text-xl"></i>
+                </div>
+                <h3 class="text-lg font-700 text-slate-900 mb-1">Fees</h3>
+                <p class="text-sm text-slate-500 font-medium mb-4">Track monthly fee payments and records.</p>
+                <span class="text-xs font-800 text-amber-600 uppercase tracking-wider">Track History →</span>
+            </a>
+
+            <a href="/manage_complaints" class="pro-card group p-6 hover:border-rose-500">
+                <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4 group-hover:bg-rose-600 group-hover:text-white transition-all duration-300">
+                    <i class="fas fa-circle-exclamation text-xl"></i>
+                </div>
+                <h3 class="text-lg font-700 text-slate-900 mb-1">Complaints</h3>
+                <p class="text-sm text-slate-500 font-medium mb-4">Resolve student issues and maintenance.</p>
+                <span class="text-xs font-800 text-rose-600 uppercase tracking-wider">Resolve Issues →</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="lg:col-span-2 pro-card p-8">
+            <h2 class="text-2xl font-800 text-slate-900 mb-6">System Overview</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex items-start gap-4">
+                    <div class="text-indigo-600 mt-1"><i class="fas fa-check-circle"></i></div>
+                    <div>
+                        <h4 class="font-bold text-slate-800">Smart Allocation</h4>
+                        <p class="text-sm text-slate-500">Automated room and roommate tracking.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-indigo-600 mt-1"><i class="fas fa-check-circle"></i></div>
+                    <div>
+                        <h4 class="font-bold text-slate-800">Financial Reports</h4>
+                        <p class="text-sm text-slate-500">Generate instant fee payment summaries.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-indigo-600 mt-1"><i class="fas fa-check-circle"></i></div>
+                    <div>
+                        <h4 class="font-bold text-slate-800">Leave Workflow</h4>
+                        <p class="text-sm text-slate-500">Approve or reject leave requests in one click.</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="text-indigo-600 mt-1"><i class="fas fa-check-circle"></i></div>
+                    <div>
+                        <h4 class="font-bold text-slate-800">Global Notices</h4>
+                        <p class="text-sm text-slate-500">Reach every student through digital notice boards.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-slate-900 rounded-[2rem] p-8 text-white flex flex-col justify-between shadow-xl">
+            <div>
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Support Tip</span>
+                <h3 class="text-xl font-bold mt-2">Need Help?</h3>
+                <p class="text-slate-400 text-sm mt-4 leading-relaxed">
+                    You can manage student profiles and generate invoices from the Students and Fees modules respectively.
+                </p>
+            </div>
+            <div class="mt-8">
+                <div class="text-3xl font-800 text-indigo-400">2026</div>
+                <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Hostel Management v2.0</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

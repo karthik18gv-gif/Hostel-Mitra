@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Register Complaint | Hostel Mitra{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid py-4 student-wow">
+
+  <!-- Header -->
+  <div class="mb-4 d-flex align-items-center gap-3">
+
+    {% set back_url = url_for('student_dashboard', student_id=session['student_id']) %}
+    {% include 'components/back_button.html' %}
+
+    <div>
+      <h2 class="fw-bold mb-1">Register Complaint</h2>
+      <p class="text-muted">
+        Report any hostel-related issues for quick resolution
+      </p>
+    </div>
+
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+
+      <div class="card wow-card">
+        <div class="card-body">
+
+          <form method="POST">
+
+            <!-- Category -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Category</label>
+              <select name="category" class="form-select" required>
+                <option value="">-- Select issue type --</option>
+                <option>Electricity</option>
+                <option>Water</option>
+                <option>Cleanliness</option>
+                <option>Maintenance</option>
+              </select>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Description</label>
+              <textarea name="description"
+                        class="form-control"
+                        rows="4"
+                        placeholder="Describe the issue in detail..."
+                        required></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary rounded-pill py-2">
+                🛠️ Submit Complaint
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock body %}

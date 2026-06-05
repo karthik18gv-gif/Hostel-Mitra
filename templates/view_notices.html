@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Notices | Hostel Mitra{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid py-4 student-wow">
+
+  <!-- Header -->
+  <div class="mb-4 d-flex align-items-center gap-3">
+
+    {% if session['role'] == 'admin' %}
+        {% set back_url = url_for('home') %}
+    {% else %}
+        {% set back_url = url_for('student_dashboard', student_id=session['student_id']) %}
+    {% endif %}
+
+    {% include 'components/back_button.html' %}
+
+    <div>
+      <h2 class="fw-bold mb-1">Hostel Notices</h2>
+      <p class="text-muted">Official announcements and updates</p>
+    </div>
+
+  </div>
+
+  {% if notices %}
+
+  <!-- Notices Grid -->
+  <div class="row g-4">
+
+    {% for n in notices %}
+    <div class="col-md-6 col-xl-4">
+      <div class="card wow-card h-100">
+        <div class="card-body d-flex flex-column">
+
+          <h5 class="fw-bold mb-2">{{ n.title }}</h5>
+
+          <p class="text-muted small flex-grow-1">
+            {{ n.content }}
+          </p>
+
+          <div class="mt-3 pt-2 border-top small text-secondary">
+            Posted on {{ n.created_at }}
+          </div>
+
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+
+  </div>
+
+  {% else %}
+
+  <!-- Empty State -->
+  <div class="card wow-card text-center p-5">
+    <p class="text-muted mb-0">
+      No notices have been published yet.
+    </p>
+  </div>
+
+  {% endif %}
+
+</div>
+
+{% endblock body %}

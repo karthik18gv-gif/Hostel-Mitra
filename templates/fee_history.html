@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+
+{% block title %}Fee History | Hostel Mitra{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto space-y-8">
+
+    <!-- Page Header -->
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
+            Fee History
+        </h1>
+        <p class="text-slate-500 font-medium mt-1">
+            Complete hostel fee records for the selected student
+        </p>
+    </div>
+
+    <!-- Student Info -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase">Student Name</p>
+                <p class="font-semibold text-slate-800">{{ student.name }}</p>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase">Register Number</p>
+                <p class="font-semibold text-slate-800">{{ student.register_number }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fee Table -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+
+        <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b border-slate-200">
+                <tr>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Month</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Year</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Amount</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Status</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase">Paid On</th>
+                    <th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase text-right">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-slate-100">
+                {% for fee in fees %}
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="px-6 py-4 font-medium">{{ fee.month }}</td>
+                    <td class="px-6 py-4">{{ fee.year }}</td>
+                    <td class="px-6 py-4 font-semibold">₹{{ fee.amount }}</td>
+
+                    <td class="px-6 py-4">
+                        {% if fee.status == 'Paid' %}
+                            <span class="px-3 py-1 rounded-full text-xs font-bold
+                                         bg-emerald-100 text-emerald-700">
+                                Paid
+                            </span>
+                        {% else %}
+                            <span class="px-3 py-1 rounded-full text-xs font-bold
+                                         bg-rose-100 text-rose-700">
+                                Pending
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td class="px-6 py-4 text-sm">
+                        {{ fee.paid_on if fee.paid_on else '-' }}
+                    </td>
+
+                    <td class="px-6 py-4 text-right space-x-2">
+
+                        {% if fee.status == 'Pending' %}
+                        <a href="/mark_fee_paid/{{ fee.id }}"
+                           class="inline-flex items-center px-3 py-2 rounded-xl
+                                  bg-indigo-600 hover:bg-indigo-700 text-white
+                                  text-sm font-bold transition">
+                            Mark Paid
+                        </a>
+                        {% else %}
+                        <a href="/fee_receipt/{{ fee.id }}"
+                           class="inline-flex items-center px-3 py-2 rounded-xl
+                                  bg-emerald-600 hover:bg-emerald-700 text-white
+                                  text-sm font-bold transition">
+                            Receipt
+                        </a>
+                        {% endif %}
+
+                        {% if is_admin %}
+                        <form method="POST"
+                              action="/admin/delete_fee/{{ fee.id }}"
+                              class="inline"
+                              onsubmit="return confirm('Are you sure you want to delete this fee record?');">
+                            <button type="submit"
+                                    class="inline-flex items-center px-3 py-2 rounded-xl
+                                           border border-rose-200 text-rose-600
+                                           hover:bg-rose-600 hover:text-white
+                                           text-sm font-bold transition">
+                                Delete
+                            </button>
+                        </form>
+                        {% endif %}
+
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

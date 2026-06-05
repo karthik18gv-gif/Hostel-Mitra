@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+{% block title %}Edit Mess Menu{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto space-y-8">
+
+    <h1 class="text-3xl font-extrabold text-slate-900">
+        Edit {{ menu.day }} Menu
+    </h1>
+
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-10">
+
+        <form method="POST" class="space-y-6">
+
+            <!-- Breakfast -->
+            <div>
+                <label class="block font-bold text-slate-700 mb-2">Breakfast</label>
+                <input type="text" name="breakfast"
+                       value="{{ menu.breakfast }}" required
+                       class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition-all">
+            </div>
+
+            <!-- Lunch -->
+            <div>
+                <label class="block font-bold text-slate-700 mb-2">Lunch</label>
+                <input type="text" name="lunch"
+                       value="{{ menu.lunch }}" required
+                       class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition-all">
+            </div>
+
+            <!-- Dinner -->
+            <div>
+                <label class="block font-bold text-slate-700 mb-2">Dinner</label>
+                <input type="text" name="dinner"
+                       value="{{ menu.dinner }}" required
+                       class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:ring-4 focus:ring-indigo-100 focus:border-indigo-500 transition-all">
+            </div>
+
+            <!-- Special Checkbox -->
+            <div class="flex items-center gap-3 pt-2">
+                <input type="checkbox"
+                       name="is_special"
+                       value="1"
+                       {% if menu.is_special %}checked{% endif %}
+                       class="w-5 h-5 text-indigo-600 rounded">
+
+                <label class="text-sm font-semibold text-slate-700">
+                    Mark as Special Menu
+                </label>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-4 pt-6">
+                <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-2xl font-bold shadow-lg transition-all active:scale-[0.98]">
+                    Update Menu
+                </button>
+
+                <a href="/mess_dashboard"
+                   class="text-slate-500 hover:text-slate-900 font-semibold">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

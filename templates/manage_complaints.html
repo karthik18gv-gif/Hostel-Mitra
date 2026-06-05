@@ -1,0 +1,125 @@
+{% extends "layout.html" %}
+
+{% block title %}Manage Complaints | Hostel Mitra{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto space-y-8">
+
+    <!-- Page Header -->
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
+            Manage Complaints
+        </h1>
+        <p class="text-slate-500 font-medium mt-1">
+            Review, update, and resolve student complaints efficiently
+        </p>
+    </div>
+
+    {% if complaints %}
+
+    <div class="space-y-6">
+
+        {% for c in complaints %}
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6
+                    hover:shadow-lg transition-all duration-300">
+
+            <!-- Header -->
+            <div class="flex justify-between items-start mb-4">
+                <div class="flex items-center gap-4">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+                        Student ID: {{ c.student_id }}
+                    </span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-600">
+                        {{ c.category }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <p class="text-slate-700 text-sm leading-relaxed mb-6">
+                {{ c.description }}
+            </p>
+
+            <!-- Update Form -->
+            <form method="POST"
+                  action="/update_complaint/{{ c.id }}"
+                  class="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+
+                <!-- Status -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">
+                        Status
+                    </label>
+                    <select name="status"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50
+                                   focus:outline-none focus:ring-4 focus:ring-indigo-100
+                                   focus:border-indigo-500 transition">
+                        <option {% if c.status=='Pending' %}selected{% endif %}>Pending</option>
+                        <option {% if c.status=='In Progress' %}selected{% endif %}>In Progress</option>
+                        <option {% if c.status=='Resolved' %}selected{% endif %}>Resolved</option>
+                    </select>
+                </div>
+
+                <!-- Remark -->
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">
+                        Admin Remark
+                    </label>
+                    <input type="text"
+                           name="admin_remark"
+                           value="{{ c.admin_remark or '' }}"
+                           placeholder="Add internal remark..."
+                           class="w-full px-4 py-2 rounded-xl border border-slate-200 bg-slate-50
+                                  focus:outline-none focus:ring-4 focus:ring-indigo-100
+                                  focus:border-indigo-500 transition">
+                </div>
+
+                <!-- Actions -->
+                <div class="flex gap-3 pt-5 md:pt-0">
+
+                    <button type="submit"
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white
+                                   px-4 py-2 rounded-xl font-bold
+                                   shadow-md shadow-indigo-200 transition
+                                   active:scale-[0.97]">
+                        Update
+                    </button>
+
+                    <button type="button"
+                            onclick="if(confirm('Delete this complaint permanently?')) document.getElementById('del-{{ c.id }}').submit();"
+                            class="border border-rose-200 text-rose-600
+                                   hover:bg-rose-600 hover:text-white
+                                   px-4 py-2 rounded-xl font-bold transition">
+                        Delete
+                    </button>
+                </div>
+
+            </form>
+
+            <!-- Hidden Delete Form -->
+            <form id="del-{{ c.id }}"
+                  method="POST"
+                  action="/delete_complaint/{{ c.id }}"
+                  style="display:none;">
+            </form>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <!-- Empty State -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-16 text-center">
+        <p class="text-slate-400 font-medium">
+            No complaints have been submitted yet.
+        </p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

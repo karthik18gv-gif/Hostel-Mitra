@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Apply Leave | Hostel Mitra{% endblock %}
+
+{% block body %}
+
+<div class="container-fluid py-4 student-wow">
+
+  <!-- Header -->
+  <div class="mb-4 d-flex align-items-center gap-3">
+
+    {% set back_url = url_for('student_dashboard', student_id=session['student_id']) %}
+    {% include 'components/back_button.html' %}
+
+    <div>
+      <h2 class="fw-bold mb-1">Apply for Leave</h2>
+      <p class="text-muted">
+        Submit a leave request with dates and reason
+      </p>
+    </div>
+
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+
+      <div class="card wow-card">
+        <div class="card-body">
+
+          <form method="POST">
+
+            <!-- From Date -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">From Date</label>
+              <input type="date" name="from_date" class="form-control" required>
+            </div>
+
+            <!-- To Date -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">To Date</label>
+              <input type="date" name="to_date" class="form-control" required>
+            </div>
+
+            <!-- Reason -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Reason</label>
+              <textarea name="reason"
+                        class="form-control"
+                        rows="4"
+                        placeholder="Explain the reason for leave..."
+                        required></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary rounded-pill py-2">
+                🧳 Submit Leave Request
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock body %}

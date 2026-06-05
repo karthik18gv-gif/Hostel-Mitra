@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}My Complaints | Hostel Mitra{% endblock %}
+
+{% block body %}
+
+
+<div class="container-fluid py-4 student-wow">
+
+  <!-- Header -->
+  <div class="mb-4 d-flex align-items-center gap-3">
+
+    {% set back_url = url_for('student_dashboard', student_id=session['student_id']) %}
+    {% include 'components/back_button.html' %}
+
+    <div>
+      <h2 class="fw-bold mb-1">My Complaints</h2>
+      <p class="text-muted">Track issues you have reported</p>
+    </div>
+  </div>
+  {% if complaints %}
+
+  <div class="row g-4">
+    {% for c in complaints %}
+    <div class="col-md-6 col-xl-4">
+      <div class="card wow-card h-100">
+        <div class="card-body">
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="fw-semibold">{{ c.category }}</span>
+
+            {% if c.status == 'Resolved' %}
+              <span class="status-pill paid">Resolved</span>
+            {% elif c.status == 'In Progress' %}
+              <span class="status-pill pending">In Progress</span>
+            {% else %}
+              <span class="status-pill pending">Pending</span>
+            {% endif %}
+          </div>
+
+          <p class="text-muted small mb-3">
+            {{ c.description }}
+          </p>
+
+          {% if c.admin_remark %}
+          <div class="border-top pt-2 mt-2 small">
+            <strong>Admin Remark:</strong><br>
+            <span class="text-secondary">{{ c.admin_remark }}</span>
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+
+  <!-- Empty State -->
+  <div class="card wow-card text-center p-5">
+    <p class="text-muted mb-0">
+      You haven’t submitted any complaints yet.
+    </p>
+  </div>
+
+  {% endif %}
+
+</div>
+
+{% endblock body %}

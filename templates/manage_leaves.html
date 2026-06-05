@@ -1,0 +1,120 @@
+{% extends "layout.html" %}
+
+{% block title %}Manage Leaves | Hostel Mitra{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto space-y-8">
+
+    <!-- Page Header -->
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">
+            Manage Leave Requests
+        </h1>
+        <p class="text-slate-500 font-medium mt-1">
+            Review and take action on student leave applications
+        </p>
+    </div>
+
+    {% if leaves %}
+
+    <div class="space-y-6">
+
+        {% for l in leaves %}
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6
+                    hover:shadow-lg transition-all duration-300">
+
+            <!-- Header -->
+            <div class="flex flex-wrap justify-between items-start gap-4 mb-4">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">
+                    Student ID: {{ l.student_id }}
+                </span>
+
+                <span class="px-3 py-1 rounded-full text-xs font-bold
+                             {% if l.status == 'Approved' %}
+                                bg-emerald-100 text-emerald-700
+                             {% elif l.status == 'Rejected' %}
+                                bg-rose-100 text-rose-700
+                             {% else %}
+                                bg-amber-100 text-amber-700
+                             {% endif %}">
+                    {{ l.status }}
+                </span>
+            </div>
+
+            <!-- Leave Details -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 text-sm text-slate-700">
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase">From</p>
+                    <p class="font-semibold">{{ l.from_date }}</p>
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase">To</p>
+                    <p class="font-semibold">{{ l.to_date }}</p>
+                </div>
+
+                <div class="md:col-span-2">
+                    <p class="text-xs font-bold text-slate-400 uppercase">Reason</p>
+                    <p class="font-medium">{{ l.reason }}</p>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <form method="POST"
+                  action="/update_leave/{{ l.id }}"
+                  class="flex flex-wrap gap-3 items-center">
+
+                <select name="status"
+                        class="px-4 py-2 rounded-xl border border-slate-200 bg-slate-50
+                               focus:outline-none focus:ring-4 focus:ring-indigo-100
+                               focus:border-indigo-500 transition font-semibold">
+                    <option {% if l.status=='Pending' %}selected{% endif %}>Pending</option>
+                    <option {% if l.status=='Approved' %}selected{% endif %}>Approved</option>
+                    <option {% if l.status=='Rejected' %}selected{% endif %}>Rejected</option>
+                </select>
+
+                <button type="submit"
+                        class="bg-indigo-600 hover:bg-indigo-700 text-white
+                               px-5 py-2 rounded-xl font-bold
+                               shadow-md shadow-indigo-200 transition
+                               active:scale-[0.97]">
+                    Update Status
+                </button>
+
+                <button type="button"
+                        onclick="if(confirm('Delete this leave request?')) document.getElementById('del-{{ l.id }}').submit();"
+                        class="border border-rose-200 text-rose-600
+                               hover:bg-rose-600 hover:text-white
+                               px-5 py-2 rounded-xl font-bold transition">
+                    Delete
+                </button>
+
+            </form>
+
+            <!-- Hidden Delete Form -->
+            <form id="del-{{ l.id }}"
+                  method="POST"
+                  action="/delete_leave/{{ l.id }}"
+                  style="display:none;">
+            </form>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <!-- Empty State -->
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-16 text-center">
+        <p class="text-slate-400 font-medium">
+            No leave requests available.
+        </p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

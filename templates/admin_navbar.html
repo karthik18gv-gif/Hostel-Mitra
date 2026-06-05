@@ -1,0 +1,121 @@
+<link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+<style>
+.navbar {
+    background: #0d6efd;
+    padding: 12px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+}
+
+.nav-left a {
+    color: white;
+    text-decoration: none;
+    margin-right: 18px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.nav-right a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+
+.nav-left a:hover, .nav-right a:hover {
+    text-decoration: underline;
+}
+
+.brand {
+    font-weight: bold;
+    font-size: 18px;
+    margin-right: 30px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-dropdown .nav-link {
+    cursor: pointer;
+    padding: 10px 14px;
+    color: white;
+    font-weight: 500;
+}
+
+.nav-dropdown .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 180px;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+.nav-dropdown .dropdown-menu a {
+    display: block;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.nav-dropdown .dropdown-menu a:hover {
+    background: #f1f1f1;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+</style>
+
+<div class="navbar">
+    <div class="nav-left">
+        <span class="brand">🏨 Hostel Admin</span>
+
+        <a href="/">Home</a>
+        
+        <a href="/students">Students</a>
+        <div class="nav-dropdown">
+            <span class="nav-link">Rooms ▾</span>
+            <div class="dropdown-menu">
+                <a href="/add_room">➕ Add Room</a>
+                <a href="/view_rooms">👁 View Rooms</a>
+                <a href="/room_status">📊 Room Status</a>
+            </div>
+    </div>
+
+        <div class="nav-dropdown">
+            <span class="nav-link">Notices ▾</span>
+            <div class="dropdown-menu">
+                <a href="/add_notice">➕ Add Notice</a>
+                <a href="/view_notices">👁 View Notices</a>
+        </div>
+    </div>
+
+        <a href="/manage_complaints">Complaints</a>
+        <a href="/manage_leaves">Leaves</a>
+        <a href="/view_payments">Payments</a>
+    </div>
+
+    <div class="nav-right">
+        <a href="/logout">Logout</a>
+    </div>
+</div>
